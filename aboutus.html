@@ -7,20 +7,31 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="style.css">
-</head>
 <style>
-img {
-  max-width: 50%;
+  #wrapper > main:not(.container) {
+    justify-content: flex-start;
+    gap: 6px;
+    padding: 20px;
+  }
+#wrapper > main img {
+  max-width: 100%;
+  width: 100%;
   height: auto;
+  display: block;
+  margin: 0 auto 15px;
 }
-main {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  gap: 20px;
-  box-sizing: border-box;
-}
+  main h3 {
+    margin: 12px 0 0 0;
+    padding: 0;
+  }
+  main p {
+    margin: 0 0 8px 0;
+    padding: 0;
+    max-width: 520px;
+    line-height: 1.5;
+  }
 </style>
+</head>
 <body>
   <div id="wrapper">
     <header>
@@ -28,6 +39,8 @@ main {
     </header>
 
 	<nav>
+  <input type="checkbox" id="menu-toggle" class="menu-toggle">
+  <label for="menu-toggle" class="hamburger">&#9776;</label>
 		<ul>
 			<li><a href="index.html">Home</a></li>
 			<li><a href="gallery.html">Gallery</a></li>
@@ -38,7 +51,10 @@ main {
 
     <main>
 		<img src="img/image_daf84d89.jpg" alt="us">
-		<p>Visit Artzee Art Gallery.</p>
+		<h3>Our Story</h3>
+		<p>Founded with a passion for timeless artistry, Artzee Art Gallery brings together iconic masterpieces and inspiring contemporary works under one roof. From bold modernist compositions to expressive figurative paintings, our collection is thoughtfully curated to spark curiosity and conversation.</p>
+		<h3>Our Mission</h3>
+		<p>We believe great art should be experienced up close. Our mission is to create an inviting, accessible space where seasoned collectors and first-time visitors alike can connect with creativity, history, and artistic expression.</p>
     </main>
 
     <footer>

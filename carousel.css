@@ -1,0 +1,149 @@
+@charset "UTF-8";
+
+/* Make the entire <main> container the carousel */
+#wrapper > main.css-carousel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 55px; /* Leaves room on left/right for the arrows */
+  overflow: hidden;
+}
+
+/* Reset inherited div borders/widths from your main stylesheet */
+#wrapper > main.css-carousel div {
+  border: none;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+/* Hide radio inputs */
+main.css-carousel input[type="radio"] {
+  display: none;
+}
+
+/* Track fills available vertical space */
+#wrapper > main.css-carousel .carousel-track {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding-bottom: 10px;
+}
+
+/* Slides hidden by default */
+.carousel-slide {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: center;
+  width: 100%;
+  height: auto;
+  margin: auto 0;
+  animation: fadeIn 0.35s ease;
+}
+
+/* Show active slide */
+#slide1:checked ~ .carousel-track .s1,
+#slide2:checked ~ .carousel-track .s2,
+#slide3:checked ~ .carousel-track .s3 {
+  display: flex;
+}
+
+.carousel-slide img {
+  max-height: 180px;
+  max-width: 100%;
+  width: auto;
+  height: auto;
+  flex-shrink: 0;
+  object-fit: contain;
+  border: 2px solid #3b2618;
+  padding: 5px;
+  background: #fdfbf7;
+  margin: 8px 0 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.carousel-slide .badge {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  background: #3b2618;
+  color: #fdfbf7;
+  padding: 4px 12px;
+  border-radius: 3px;
+}
+
+.carousel-slide h3 {
+  font-family: Georgia, serif;
+  font-size: 1.3rem;
+  margin: 6px 0 4px;
+  color: #222;
+}
+
+.carousel-slide p {
+  font-size: 0.95rem;
+  color: #333;
+  margin: 0;
+}
+
+/* Prev / Next Arrow Buttons anchored to <main> edges */
+.carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: #3b2618;
+  color: #fdfbf7;
+  border: 1px solid #c5a059;
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  cursor: pointer;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+}
+
+.carousel-btn:hover {
+  background: #5a3a24;
+}
+
+.carousel-btn.prev { left: 14px; }
+.carousel-btn.next { right: 14px; }
+
+/* Indicator Dots pinned near bottom of <main> */
+#wrapper > main.css-carousel div.carousel-dots {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 10px;
+  flex-shrink: 0;
+}
+
+.dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #999;
+  cursor: pointer;
+}
+
+#slide1:checked ~ .carousel-dots .d1,
+#slide2:checked ~ .carousel-dots .d2,
+#slide3:checked ~ .carousel-dots .d3 {
+  background: #3b2618;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0.3; }
+  to { opacity: 1; }
+}

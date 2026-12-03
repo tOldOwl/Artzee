@@ -7,21 +7,80 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="style.css">
-</head>
 <style>
-img {
-  max-width: 30%;
-  height: auto;
+/* Override shared centering on directory page only so tall content scrolls cleanly */
+#wrapper > main {
+  justify-content: flex-start;
 }
-main {
+
+/* Reset unwanted global div borders & 80% widths from style.css */
+#wrapper > main .map-layout,
+#wrapper > main .map-column,
+#wrapper > main .info-column {
+  border: none;
+  width: auto;
+  margin: 0;
+  padding: 0;
+}
+
+/* Directory layout with top/bottom breathing room */
+#wrapper > main .map-layout {
   display: flex;
   flex-direction: row;
   align-items: center;
-  gap: 20px;
+  justify-content: center;
+  gap: 25px;
+  width: 100%;
+  padding: 20px 10px;
   box-sizing: border-box;
 }
 
+.map-column img {
+  max-width: 240px;
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.info-column {
+  text-align: left;
+  min-width: 240px;
+}
+
+.info-column h2, 
+.info-column h3, 
+.info-column p, 
+.info-column ul {
+  margin: 0 0 10px 0;
+}
+
+.info-column ul {
+  padding-left: 20px;
+}
+
+@media screen and (max-width: 600px) {
+  #wrapper > main .map-layout {
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+    padding: 15px 5px;
+  }
+
+  #wrapper > main .map-column,
+  #wrapper > main .info-column {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .map-column img {
+    max-width: 100%;
+    margin: 0 auto;
+  }
+}
+
 </style>
+
+</head>
 <body>
   <div id="wrapper">
     <header>
@@ -29,6 +88,8 @@ main {
     </header>
 
 	<nav>
+  <input type="checkbox" id="menu-toggle" class="menu-toggle">
+  <label for="menu-toggle" class="hamburger">&#9776;</label>
 		<ul>
 			<li><a href="index.html">Home</a></li>
 			<li><a href="gallery.html">Gallery</a></li>
@@ -38,8 +99,31 @@ main {
 	</nav>
 
     <main>
-		<img src="img/image_13186a3c.jpg" alt="Map">
-		<p>Visit Artzee Art Gallery.</p>
+<div class="map-layout">
+  <div class="map-column">
+    <img src="img/image_13186a3c.jpg" alt="Map to Artzee Art Gallery">
+  </div>
+  
+  <div class="info-column">
+    <h2>Come Visit Artzee Art Gallery</h2>
+    
+    <h3>Address</h3>
+    <p>
+      Artzee Art Gallery<br>
+      555628 N Rodeo Dr<br>
+      Beverly Hills, CA 90210
+    </p>
+
+    <h3>Gallery Hours</h3>
+    <ul>
+      <li>Tuesday – Saturday: 10:00 AM – 6:00 PM</li>
+      <li>Sunday: 12:00 PM – 5:00 PM</li>
+      <li>Monday: Closed</li>
+    </ul>
+  </div>
+</div>
+
+
     </main>
 
     <footer>

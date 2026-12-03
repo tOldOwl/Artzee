@@ -59,6 +59,7 @@ body {
   flex-shrink: 0;
   align-items: center;
   display: flex;
+  justify-content: center;
 }
 
 #wrapper > nav {
@@ -67,6 +68,7 @@ body {
 
 #wrapper > nav > ul {
   display: flex;
+  justify-content: center;
   gap: 20px;
   list-style: none;
   margin: 0;
@@ -93,9 +95,16 @@ body {
 #wrapper > main.container {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: max-content;
   gap: 20px;
   align-items: center;
   justify-items: center;
+}
+
+#wrapper > main:not(.container) {
+  justify-content: flex-start;
+  padding-top: 30px;
+  padding-bottom: 30px;
 }
 
 .frame {
@@ -141,12 +150,59 @@ section, div:not(#wrapper):not(.frame) {
   padding: 10px;
 }
 
+
 main::-webkit-scrollbar { width: 8px; }
 main::-webkit-scrollbar-thumb { background: #888; border-radius: 4px; }
+
+/* Desktop Default: Hide hamburger */
+#wrapper > nav {
+  flex-shrink: 0;
+  text-align: center;
+}
+
+.menu-toggle,
+.hamburger {
+  display: none;
+}
 
 @media only screen and (max-width: 768px) {
   .col-25,
   .col-50 {
     width: 100%;
+  }
+}
+
+@media screen and (max-width: 600px) {
+  #wrapper > nav {
+    padding: 10px;
+  }
+
+  .hamburger {
+    display: inline-block;
+    font-size: 26px;
+    color: #333;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  #wrapper > nav > ul {
+    display: none;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid #999;
+  }
+
+  #wrapper > nav > .menu-toggle:checked ~ ul {
+    display: flex;
+  }
+
+  #wrapper > main.container {
+    grid-template-columns: 1fr;
+  }
+
+  #wrapper > main.container .frame {
+    width: 85%;
   }
 }
