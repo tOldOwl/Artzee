@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<!-- Artzee Website - Developed by the Painted Owl aka Clint Lutz -->
+<html lang="en">
+
+<head>
+  <title>About Us</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+<style>
+</style>
+</head>
+<body>
+  <div id="wrapper">
+    <header>
+      <h1>Artzee</h1>
+    </header>
+
+	<nav>
+  <input type="checkbox" id="menu-toggle" class="menu-toggle">
+  <label for="menu-toggle" class="hamburger">&#9776;</label>
+		<ul>
+			<li><a href="index.html">Home</a></li>
+			<li><a href="gallery.html">Gallery</a></li>
+			<li><a href="directory.html">Directory</a></li>
+			<li><a href="aboutus.html">About Us</a></li>
+		</ul>
+	</nav>
+
+    <main>
+<h2>Contact Us</h2>
+  <form action="https://webdevbasics.net/scripts/demo.php" method="post">
+<fieldset>
+    <label for="">First Name:<br></label>
+    <input type="text" name="First_Name" id="First_Name" size="" maxlength="">
+      <br>
+    <label for="">Last Name:<br></label>
+    <input type="text" name="Last_Name" id="Last_Name" size="" maxlength="">
+</fieldset><fieldset>
+    <input type="radio" name="gender" value="female" id="female"><label for="female">Female</label>
+      &nbsp;
+    <input type="radio" name="gender" value="male" id="male"><label for="male">Male</label><br>
+</fieldset>
+<fieldset>
+    <label for="">Email:<br></label>
+    <input type="text" name="Email" id="Email" size="" maxlength="">
+      <br>
+    <label for="">Phone#:<br></label>
+    <input type="text" name="Phone#" id="Phone#" size="" maxlength="">
+</fieldset>
+      <br>
+<fieldset>
+    <legend>Contact Availability</legend>
+    <input type="checkbox" id="cachkbox" name="option1" value="value1">
+    <label for="cachkbox">Noon</label>
+      <br>
+    <input type="checkbox" id="cachkbox" name="option2" value="value2">
+    <label for="cachkbox">Afternoon</label>
+      <br>
+    <input type="checkbox" id="cachkbox" name="option3" value="value3">
+    <label for="cachkbox">evening</label>
+</fieldset>
+      <br>
+<legend>Topic/Purpose</legend>
+<select name="Purpose" id="" multiple size="1">
+<option value="none">Please Select One</option>
+<option value="none">Painting</option>
+<option value="none">Showing</option>
+<option value="none">Events</option>
+<option value="none">Guest</option>
+</select><br>
+      <br>
+    <label for="Messege">Messege:</label><br>
+    <textarea id="Messege" name="Messege" rows="6" cols="25" placeholder="">
+    </textarea><br>
+    <button type="submit">Send</button>
+      <br>
+    <button type="reset">Clear</button>
+  </form>
+    </main>
+
+    <footer>
+      <span class="site-name">Artzee</span>
+      <span class="copyright">&copy; 2026 All rights reserved.</span>
+    </footer>
+  </div>
+</body>
+
+</html>

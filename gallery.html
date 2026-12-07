@@ -7,8 +7,108 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="style.css">
-</head>
+	<style>
+#wrapper > main.container {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	grid-auto-rows: max-content;
+	gap: 20px;
+	align-items: center;
+	justify-items: center;
+}
 
+#wrapper > main:not(.container) {
+	justify-content: flex-start;
+	padding-top: 30px;
+	padding-bottom: 30px;
+}
+
+.frame {
+	display: block;
+	width: 75%;
+	min-width: 0;
+	margin: 0;
+	box-sizing: border-box;
+	aspect-ratio: 3 / 4;
+	border: 1px solid #333;
+	padding: 5px;
+	overflow: hidden;
+}
+
+.frame.horzt {
+	width: 100%;
+	aspect-ratio: 4 / 3;
+}
+
+.frame img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+}
+
+.flip-toggle {
+	display: none;
+}
+
+.flip3d {
+	position: relative;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	padding: 0;
+	border: none;
+	perspective: 1000px;
+	cursor: pointer;
+}
+
+.flip3d > .front,
+.flip3d > .back {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	box-sizing: border-box;
+	-webkit-backface-visibility: hidden;
+	backface-visibility: hidden;
+	transition: transform 0.5s linear, -webkit-transform 0.5s linear;
+}
+
+.flip3d > .front {
+	padding: 0;
+	border: none;
+	-webkit-transform: rotateY(0deg);
+	transform: rotateY(0deg);
+}
+
+.flip3d > .back {
+	background: #fdfbf7;
+	border: none;
+	padding: 10px;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	text-align: center;
+	font-family: Georgia, serif;
+	color: #3b2618;
+	-webkit-transform: rotateY(180deg);
+	transform: rotateY(180deg);
+}
+
+.flip-toggle:checked + .flip3d > .front {
+	-webkit-transform: rotateY(-180deg);
+	transform: rotateY(-180deg);
+}
+
+.flip-toggle:checked + .flip3d > .back {
+	-webkit-transform: rotateY(0deg);
+	transform: rotateY(0deg);
+}
+
+	</style>
+</head>
 
 <body>
   <div id="wrapper">
@@ -27,14 +127,86 @@
 		</ul>
 	</nav>
 
-    <main class="container">
-		<div class="frame horzt"><img src="img/1864 Hauling a boat ashore - Claude Monet.jpg" alt="Monet"></div>
-		<div class="frame"><img src="img/1881 Song of the Angels - William Bouguereau.jpg" alt="Bouguereau"></div>
-		<div class="frame horzt"><img src="img/1888 Starry Night Over the Rhône - Vincent Van Gogh.jpg" alt="Van Gogh"></div>
-		<div class="frame"><img src="img/1891 Circe Offering the Cup to Ulysses - John Waterhouse.jpg" alt="Waterhouse"></div>
-		<div class="frame"><img src="img/1925 Pierot Playing the Guitar - Salvador Dali.jpg" alt="Dali"></div>
-		<div class="frame"><img src="img/1932 Girl before a Mirror - Pablo Picasso.jpg" alt="Picasso"></div>
-    </main>
+<main class="container">
+	<label class="frame horzt">
+		<input type="checkbox" class="flip-toggle">
+		<div class="flip3d">
+			<div class="front">
+				<img src="img/1864 Hauling a boat ashore - Claude Monet.jpg" alt="Monet">
+			</div>
+			<div class="back">
+				<h3>Hauling a Boat Ashore</h3>
+				<p>Claude Monet, 1864</p>
+			</div>
+		</div>
+	</label>
+
+	<label class="frame">
+		<input type="checkbox" class="flip-toggle">
+		<div class="flip3d">
+			<div class="front">
+				<img src="img/1881 Song of the Angels - William Bouguereau.jpg" alt="Bouguereau">
+			</div>
+			<div class="back">
+				<h3>Song of the Angels</h3>
+				<p>William Bouguereau, 1881</p>
+			</div>
+		</div>
+	</label>
+
+	<label class="frame horzt">
+		<input type="checkbox" class="flip-toggle">
+		<div class="flip3d">
+			<div class="front">
+				<img src="img/1888 Starry Night Over the Rhône - Vincent Van Gogh.jpg" alt="Van Gogh">
+			</div>
+			<div class="back">
+				<h3>Starry Night Over the Rhône</h3>
+				<p>Vincent van Gogh, 1888</p>
+			</div>
+		</div>
+	</label>
+
+	<label class="frame">
+		<input type="checkbox" class="flip-toggle">
+		<div class="flip3d">
+			<div class="front">
+				<img src="img/1891 Circe Offering the Cup to Ulysses - John Waterhouse.jpg" alt="Waterhouse">
+			</div>
+			<div class="back">
+				<h3>Circe Offering the Cup to Ulysses</h3>
+				<p>John Waterhouse, 1891</p>
+			</div>
+		</div>
+	</label>
+
+	<label class="frame">
+		<input type="checkbox" class="flip-toggle">
+		<div class="flip3d">
+			<div class="front">
+				<img src="img/1925 Pierot Playing the Guitar - Salvador Dali.jpg" alt="Dali">
+			</div>
+			<div class="back">
+				<h3>Pierrot Playing the Guitar</h3>
+				<p>Salvador Dalí, 1925</p>
+			</div>
+		</div>
+	</label>
+
+	<label class="frame">
+		<input type="checkbox" class="flip-toggle">
+		<div class="flip3d">
+			<div class="front">
+				<img src="img/1932 Girl before a Mirror - Pablo Picasso.jpg" alt="Picasso">
+			</div>
+			<div class="back">
+				<h3>Girl before a Mirror</h3>
+				<p>Pablo Picasso, 1932</p>
+			</div>
+		</div>
+	</label>
+</main>
+
 
     <footer>
       <span class="site-name">Artzee</span>
